@@ -36,6 +36,6 @@ Openverse counts a token against its app's own limit (10,000 a day, 100 a minute
 
 ## Deploy
 
-It runs on Dokploy in the `direct-img` project. Dokploy builds the `Dockerfile` on the server from this public repo, and a push to `main` redeploys it through a GitHub webhook. `ovp.direct-img.link` is an A record to the server, not proxied by Cloudflare, with a Let's Encrypt certificate from Dokploy.
+It runs on Dokploy in the `direct-img` project. Dokploy gets this repo through its GitHub App for the `direct-img` org and builds the `Dockerfile` on the server, and a push to `main` redeploys it. `ovp.direct-img.link` is an A record to the server, not proxied by Cloudflare, with a Let's Encrypt certificate from Dokploy.
 
 Run it locally with `OVP_KEY=dev bun server.js`.
