@@ -14,6 +14,7 @@ X-OVP-Key: $OVP_KEY
 ```
 
 - `GET /v1/images/` and `GET /v1/rate_limit/` are forwarded to `https://api.openverse.org` with their query strings. Anything else is 404, so the proxy can't reach the rest of the API.
+- `/v1/rate_limit/` gets a cache-busting parameter instead, since Openverse's CDN caches it for days without regard to the token, and would show another app's info (e.g. `"verified": false`).
 - Openverse's status, `Content-Type`, `Retry-After` and `X-RateLimit-*` headers come back unchanged, so a 429 still says how long to wait.
 - 401 without the right `X-OVP-Key`, and 502 if Openverse doesn't answer within 15s.
 - `GET /health` returns `{"ok":true,"signedIn":true}` without the key. `signedIn` is whether it holds an Openverse token.

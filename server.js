@@ -57,7 +57,9 @@ Bun.serve({
     if (url.pathname === "/health") return json(200, { ok: true, signedIn: Date.now() < exp });
     if (!authorized(req.headers.get("x-ovp-key"))) return json(401, { error: "Missing or wrong X-OVP-Key" });
     if (req.method !== "GET" || !PATHS.has(url.pathname)) return json(404, { error: "Not found" });
-    const send = t => fetch(OV + url.pathname + url.search, {
+    // Openverse's CDN caches /v1/rate_limit/ regardless of the token (for days), so it would show another app's info
+    const qs = url.pathname === "/v1/rate_limit/" ? `?_=${Date.now()}` : url.search;
+    const send = t => fetch(OV + url.pathname + qs, {
       headers: { "User-Agent": req.headers.get("user-agent") || UA, ...(t && { Authorization: `Bearer ${t}` }) },
       signal: AbortSignal.timeout(TIMEOUT),
     });
